@@ -155,6 +155,12 @@ class Enemigo:
 
     
 
+    def quitar_gema(self, inventario, nodo):
+        # Guardar los datos antes de eliminar: el árbol puede reutilizar el nodo
+        gema_perdida = Nodo(nodo.nombre, nodo.poder, 0, 0)
+        inventario.eliminar(nodo.poder)
+        return gema_perdida
+
     def solicitar_gema(self, inventario):
         if inventario.raiz is None:
             return None
@@ -164,10 +170,7 @@ class Enemigo:
         # Buscar gema exacta
         nodo_encontrado = inventario.buscar(gema_solicitada)
         if nodo_encontrado:
-            # Guardar los datos antes de eliminar: el árbol puede reutilizar el nodo
-            gema_perdida = Nodo(nodo_encontrado.nombre, nodo_encontrado.poder, 0, 0)
-            inventario.eliminar(gema_solicitada)
-            return gema_perdida
+            return self.quitar_gema(inventario, nodo_encontrado)
 
         # Buscar sucesor
         print("Oh no! No tienes la gema solicitada. Eliminación por sucesor")
@@ -182,8 +185,7 @@ class Enemigo:
                 nodo = nodo.derecho
 
         if sucesor:
-            inventario.eliminar(sucesor.poder)
-            return sucesor
+            return self.quitar_gema(inventario, sucesor)
 
         # Buscar predecesor
         print("No hay sucesor, se elimina el predecesor")
@@ -198,8 +200,7 @@ class Enemigo:
                 nodo = nodo.izquierdo
 
         if predecesor:
-            inventario.eliminar(predecesor.poder)
-            return  predecesor
+            return self.quitar_gema(inventario, predecesor)
 
         # Si no hay sucesor ni predecesor, eliminar raíz
         print("No tienes sucesor ni predecesor, se elimina la raíz")
