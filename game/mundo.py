@@ -152,8 +152,6 @@ class Mundo:
         for portal in self.portales:
             if portal.activo and self.jugador.rect.colliderect(portal.obtener_rect()):
                 self.intentar_usar_portal(portal)
-
-        self.verificar_portal()
     
         self.arboles_tipos = [pygame.transform.scale(a, (128, 128)) for a in self.arboles_tipos]
 
@@ -229,17 +227,6 @@ class Mundo:
         if not self.cofres:
             return False
         return all(cofre.recolectado for cofre in self.cofres)
-
-    # --- DETECTAR CRUCE DE PORTAL ---
-    def verificar_portal(self):
-        # Marca jugador_cruzo_portal = True si el jugador toca algún portal activo.
-        
-        for portal in self.portales:
-            if portal.activo and self.jugador and self.jugador.rect.colliderect(portal.obtener_rect()):
-                self.jugador_cruzo_portal = True
-                break
-
-
 
     def mostrar_mensaje(self, mensaje):
         self.mensaje = mensaje

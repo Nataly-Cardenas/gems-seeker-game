@@ -2,6 +2,7 @@ import pygame
 import random
 import os
 from core.arbol_bst import ArbolBST
+from core.nodo import Nodo
 
 import pygame
 import os
@@ -163,8 +164,10 @@ class Enemigo:
         # Buscar gema exacta
         nodo_encontrado = inventario.buscar(gema_solicitada)
         if nodo_encontrado:
+            # Guardar los datos antes de eliminar: el árbol puede reutilizar el nodo
+            gema_perdida = Nodo(nodo_encontrado.nombre, nodo_encontrado.poder, 0, 0)
             inventario.eliminar(gema_solicitada)
-            return gema_solicitada
+            return gema_perdida
 
         # Buscar sucesor
         print("Oh no! No tienes la gema solicitada. Eliminación por sucesor")
